@@ -39,12 +39,20 @@ Application dédiée à la **récupération d'emails via IMAP**. Projet dérivé
    ```
 
 4. **Celery** (autre terminal)
+   Worker 1 principal
    ```bash
    cd backend
    .venv\Scripts\activate
    celery -A connectors worker -l info --pool=solo
    ```
-   Optionnel (planification) : `celery -A connectors beat -l info`
+
+   Worker 2 secondaire (For planification)
+   ```bash
+   cd backend
+   .venv\Scripts\activate
+   celery -A connectors beat -l info
+   ```
+   
 
 5. **Frontend**
    ```bash
